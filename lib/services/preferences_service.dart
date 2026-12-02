@@ -266,10 +266,10 @@ class SettingsProvider with ChangeNotifier {
   double _textScale = 1.0;
 
   Locale _locale = const Locale("en");
-  String _localeName = "English";
+  String _localeName = "Deutsch";
 
-  String _location = "New York";
-  String _latLon = "40.7128, -74.0060";
+  String _location = "Berlin";
+  String _latLon = "52.5200, 13.4050";
 
   bool _ongoingNotificationOn = false;
   String _ongoingNotificationPlace = "unknown";
@@ -316,7 +316,7 @@ class SettingsProvider with ChangeNotifier {
         PreferenceUtils.getString("Weather provider", "open-meteo");
 
     _tempUnit = PreferenceUtils.getString("Temperature", "˚C");
-    _windUnit = PreferenceUtils.getString("Wind", "m/s");
+    _windUnit = PreferenceUtils.getString("Wind", "km/h");
 
     //I'm migrating kph to km/h because it was confusing to a lot of people
     //I'm actually keeping this for a few updates to make sure everyone gets migrated
@@ -327,13 +327,13 @@ class SettingsProvider with ChangeNotifier {
 
     _precipUnit = PreferenceUtils.getString("Precipitation", "mm");
 
-    _timeMode = PreferenceUtils.getString("Time mode", "12 hour");
+    _timeMode = PreferenceUtils.getString("Time mode", "24 hour");
 
-    _dateFormat = PreferenceUtils.getString("Date format", "mm/dd");
+    _dateFormat = PreferenceUtils.getString("Date format", "dd/mm");
 
     _radarHapticsOn = PreferenceUtils.getBool("Radar haptics", true);
 
-    _imageSource = PreferenceUtils.getString("Image source", "network");
+    _imageSource = PreferenceUtils.getString("Image source", "asset");
 
     _layout = PreferenceUtils.getStringList("Layout order", [
       "sunstatus",
@@ -347,8 +347,8 @@ class SettingsProvider with ChangeNotifier {
 
     _textScale = PreferenceUtils.getDouble("Text scale", 1.0);
 
-    _location = PreferenceUtils.getString("LastPlaceN", "New York");
-    _latLon = PreferenceUtils.getString("LastCord", "40.7128, -74.0060");
+    _location = PreferenceUtils.getString("LastPlaceN", "Berlin");
+    _latLon = PreferenceUtils.getString("LastCord", "52.5200, 13.4050");
 
     _ongoingNotificationOn = PreferenceUtils.getBool("Ongoing notification", false);
     _ongoingNotificationPlace = PreferenceUtils.getString("Ongoing place", "unknown");
@@ -360,7 +360,7 @@ class SettingsProvider with ChangeNotifier {
   }
 
   void _loadLocale() {
-    _localeName = PreferenceUtils.getString("Language", "English");
+    _localeName = PreferenceUtils.getString("Language", "Deutsch");
     _locale = languageNameToLocale[_localeName] ?? const Locale("en");
   }
 

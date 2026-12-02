@@ -29,6 +29,7 @@ import '../services/timezone_service.dart';
 
 import '../weather_refact.dart';
 import 'decode_RV.dart';
+import 'decode_dwd.dart';
 import 'weather_data.dart';
 
 String metNTextCorrection(String text) {
@@ -455,7 +456,7 @@ Future<WeatherData> MetNGetWeatherData(lat, lng, placeName) async {
     aqi: await oMGetWeatherAqi(latitude, longitude),
     sunStatus:
         await metNGetWeatherSunStatus(MnBody, latitude, longitude, localTime),
-    alerts: [],
+    alerts: await dwdGetWeatherAlerts(double.parse("$lat"), double.parse("$lng")),
     minutely15Precip: metNWeatherRain15MinutesFromJson(MnBody),
     current: metNWeatherCurrentFromJson(MnBody),
     days: days,
