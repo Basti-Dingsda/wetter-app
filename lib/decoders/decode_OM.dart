@@ -29,6 +29,7 @@ import '../services/caching_service.dart';
 import '../services/weather_service.dart';
 import '../weather_refact.dart';
 import 'decode_RV.dart';
+import 'decode_dwd.dart';
 import 'weather_data.dart';
 
 int aqiIndexCorrection(int aqi) {
@@ -671,7 +672,7 @@ Future<WeatherData> oMGetWeatherData(lat, lng, place) async {
         DateTime(localtime.year, localtime.month, localtime.day, localtime.hour, localtime.minute).
         difference(lastKnowTime).inMinutes),
     
-    alerts: [],
+    alerts: await dwdGetWeatherAlerts(double.parse("$lat"), double.parse("$lng")),
 
     dailyMinMaxTemp: weatherGetMaxMinTempForDaily(days),
 
