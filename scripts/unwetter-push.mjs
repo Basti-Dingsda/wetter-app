@@ -17,6 +17,16 @@ if (!privateKey || !configCode) {
 const config = JSON.parse(Buffer.from(configCode.trim(), 'base64').toString('utf8'));
 webpush.setVapidDetails('https://basti-dingsda.github.io/wetter-app/', VAPID_PUBLIC, privateKey);
 
+if (process.env.TESTNACHRICHT === 'true') {
+  await webpush.sendNotification(config.sub, JSON.stringify({
+    title: '✅ Testmitteilung',
+    body: `Unwetterwarnungen für ${config.place} sind eingerichtet.`,
+    tag: 'test',
+    url: './',
+  }), { TTL: 600, urgency: 'high' });
+  console.log('Testmitteilung gesendet.');
+}
+
 let sent = {};
 try { sent = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch { /* erster Lauf */ }
 
