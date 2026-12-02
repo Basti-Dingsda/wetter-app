@@ -85,6 +85,12 @@
         childList: true, subtree: true, attributes: true, attributeFilter: ['content']
       });
     })();
+    // Die App meldet hier ihre Hintergrundfarbe. iOS malt den Streifen unten
+    // in der Seitenfarbe, so verschmilzt er mit der App.
+    window.wetterSetBackground = function (color) {
+      document.documentElement.style.background = color;
+      document.body.style.background = color;
+    };
     window.wetterSafeArea = function (side) {
       var el = document.getElementById('safe-area-probe');
       if (!el) return 0;

@@ -148,6 +148,9 @@ class BuildMaterialApp extends StatelessWidget {
               top: max(padding.top, webSafeAreaTop()),
               bottom: max(padding.bottom, webSafeAreaBottom()),
             );
+            // Der Streifen unten am iPhone übernimmt die Seitenfarbe,
+            // darum färben wir die Seite immer wie die App ein.
+            setWebBackground(Theme.of(context).colorScheme.surface);
           }
           return MediaQuery(
             data: mq.copyWith(
