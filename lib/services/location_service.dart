@@ -124,8 +124,7 @@ class LocationService {
 
     var jsonbody = [];
     try {
-      var file = await cacheManager.getSingleFile(url.toString(),
-          headers: {'cache-control': 'private, max-age=120'});
+      var file = await cacheManager.getSingleFile(url.toString());
       var response = await file.readAsString();
       jsonbody = jsonDecode(response);
     } on SocketException {
@@ -151,10 +150,7 @@ class LocationService {
     var jsonbody = [];
     try {
       var file = await cacheManager.getSingleFile(url.toString(),
-          key: "$query, meteo-france search",
-          headers: {
-            'cache-control': 'private, max-age=120'
-          }).timeout(const Duration(seconds: 4));
+          key: "$query, meteo-france search").timeout(const Duration(seconds: 4));
       var response = await file.readAsString();
       jsonbody = jsonDecode(response);
     } catch (e) {
@@ -179,15 +175,13 @@ class LocationService {
       'language': 'de',
     };
 
+    // Keine eigenen Header mitschicken: Sonst blockiert der Browser die Anfrage (CORS).
     var url = Uri.https('geocoding-api.open-meteo.com', 'v1/search', params);
 
     var jsonbody = [];
     try {
       var file = await cacheManager.getSingleFile(url.toString(),
-          key: "$query, open-meteo search",
-          headers: {
-            'cache-control': 'private, max-age=120'
-          }).timeout(const Duration(seconds: 4));
+          key: "$query, open-meteo search").timeout(const Duration(seconds: 4));
       var response = await file.readAsString();
       jsonbody = jsonDecode(response)["results"];
     } catch (e) {
