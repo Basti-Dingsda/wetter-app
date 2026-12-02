@@ -1,3 +1,4 @@
+import 'package:overmorrow/pages/settings_pages/settings_page.dart';
 /*
 Copyright (C) <2026>  <Balint Maroti>
 
@@ -161,6 +162,7 @@ class PhoneLayout extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
+      bottomNavigationBar: BottomMenuBar(data: data),
       body: StretchyHeader.listView(
         displacement: 130,
         onRefresh: () async {
@@ -359,6 +361,80 @@ class TabletLayout extends StatelessWidget {
             ),
           ],
         )
+    );
+  }
+}
+
+
+/// Menüleiste unten: Wetter, Radar, Orte, Einstellungen.
+/// Dunkel, damit sie auf dem iPhone mit dem Bereich darunter verschmilzt.
+class BottomMenuBar extends StatelessWidget {
+  final WeatherData data;
+
+  const BottomMenuBar({super.key, required this.data});
+
+  @override
+  Widget build(BuildContext context) {
+    final double bottom = MediaQuery.of(context).padding.bottom;
+    final Color active = Theme.of(context).colorScheme.primaryFixedDim;
+    const Color inactive = Color(0xFFB8BCC8);
+
+    Widget item(IconData icon, String label, bool selected, VoidCallback onTap) {
+      return Expanded(
+        child: InkWell(
+          onTap: () {
+            HapticFeedback.selectionClick();
+            onTap();
+          },
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 25, color: selected ? active : inactive),
+              const SizedBox(height: 3),
+              Text(label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.1,
+                      color: selected ? active : inactive)),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFF0B0C10),
+        border: Border(top: BorderSide(color: Colors.white.withValues(alpha: 0.08), width: 0.5)),
+      ),
+      padding: EdgeInsets.only(bottom: bottom),
+      height: 60 + bottom,
+      child: Row(
+        children: [
+          item(Icons.wb_cloudy_outlined, "Wetter", true, () {}),
+          item(Icons.radar_outlined, "Radar", false, () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => RadarBig(
+                      data: data,
+                      radarHapticsOn: context.read<SettingsProvider>().getRadarHapticsOn)),
+            );
+          }),
+          item(Icons.place_outlined, "Orte", false, () {
+            openSearchRequest.value++;
+          }),
+          item(Icons.settings_outlined, "Einstellungen", false, () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const SettingsPage()),
+            );
+          }),
+        ],
+      ),
     );
   }
 }

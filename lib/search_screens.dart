@@ -59,6 +59,9 @@ String generateAbbreviation(String countryName) {
   }
 }
 
+/// Wird von der Menüleiste unten erhöht, um die Ortssuche zu öffnen.
+final ValueNotifier<int> openSearchRequest = ValueNotifier<int>(0);
+
 class MySearchWidget extends StatefulWidget {
   final place;
   final updateLocation;
@@ -82,6 +85,38 @@ class _MySearchWidgetState extends State<MySearchWidget> {
   void initState() {
     super.initState();
     favorites = ValueNotifier<List<String>>(getFavorites());
+    openSearchRequest.addListener(_openFromMenu);
+  }
+
+  @override
+  void dispose() {
+    openSearchRequest.removeListener(_openFromMenu);
+    super.dispose();
+  }
+
+  void _openFromMenu() {
+    if (!mounted || widget.isTabletMode) return;
+    Navigator.of(context).push(PageRouteBuilder(
+        pageBuilder: (context, animation, secondaryAnimation) => HeroSearchPage(
+            place: widget.place,
+            recommend: recommend,
+            updateRec: updateRec,
+            updateLocation: widget.updateLocation,
+            favorites: favorites,
+            updateFav: updateFav,
+            isTabletMode: false),
+        transitionDuration: const Duration(milliseconds: 250),
+        reverseTransitionDuration: const Duration(milliseconds: 250),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
+          return FadeTransition(
+            opacity: animation,
+            child: SlideTransition(
+              position: Tween(begin: const Offset(0.0, 0.1), end: Offset.zero).animate(curved),
+              child: child,
+            ),
+          );
+        }));
   }
 
   List<String> getFavorites() {
