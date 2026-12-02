@@ -173,6 +173,11 @@ class BuildMaterialApp extends StatelessWidget {
         theme: ThemeData(
             colorScheme: lightColorScheme ?? dynamicLightColorScheme,
             useMaterial3: true,
+            // Wie eine iPhone-App verhalten: Zurück-Pfeil, Schalter, Dialoge, Scrollen
+            platform: TargetPlatform.iOS,
+            // Kein Android-Wellen-Effekt beim Tippen
+            splashFactory: NoSplash.splashFactory,
+            highlightColor: Colors.transparent,
             fontFamily: GoogleFonts.inter().fontFamily,
             fontFamilyFallback: const ['NotoSans',],
             pageTransitionsTheme: const PageTransitionsTheme(
@@ -186,6 +191,11 @@ class BuildMaterialApp extends StatelessWidget {
         darkTheme: ThemeData(
             colorScheme: darkColorScheme ?? dynamicDarkColorScheme,
             useMaterial3: true,
+            // Wie eine iPhone-App verhalten: Zurück-Pfeil, Schalter, Dialoge, Scrollen
+            platform: TargetPlatform.iOS,
+            // Kein Android-Wellen-Effekt beim Tippen
+            splashFactory: NoSplash.splashFactory,
+            highlightColor: Colors.transparent,
             fontFamily: GoogleFonts.inter().fontFamily,
             fontFamilyFallback: const ['NotoSans',],
             pageTransitionsTheme: const PageTransitionsTheme(

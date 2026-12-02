@@ -52,7 +52,7 @@ class _PrecipitationPageState extends State<PrecipitationPage> {
         slivers: [
           SliverAppBar.large(
             leading: IconButton(
-              icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary),
+              icon: Icon(Icons.arrow_back_ios_new_rounded, color: Theme.of(context).colorScheme.primary),
               onPressed: () {
                 goBack();
               },

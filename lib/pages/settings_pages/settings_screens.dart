@@ -50,7 +50,7 @@ class AppearancePage extends StatelessWidget {
           SliverAppBar.large(
             leading: IconButton(
                 icon: Icon(
-                  Icons.arrow_back,
+                  Icons.arrow_back_ios_new_rounded,
                   color: Theme.of(context).colorScheme.primary,
                 ),
                 onPressed: () {
@@ -268,7 +268,7 @@ class UnitsPage extends StatelessWidget {
           SliverAppBar.large(
             leading: IconButton(
                 icon: Icon(
-                  Icons.arrow_back,
+                  Icons.arrow_back_ios_new_rounded,
                   color: Theme.of(context).colorScheme.primary,
                 ),
                 onPressed: () {
@@ -343,7 +343,7 @@ class GeneralSettingsPage extends StatelessWidget {
           SliverAppBar.large(
             leading: IconButton(
                 icon: Icon(
-                  Icons.arrow_back,
+                  Icons.arrow_back_ios_new_rounded,
                   color: Theme.of(context).colorScheme.primary,
                 ),
                 onPressed: () {
@@ -464,7 +464,7 @@ class LanguagePage extends StatelessWidget {
           SliverAppBar.large(
             leading: IconButton(
                 icon: Icon(
-                  Icons.arrow_back,
+                  Icons.arrow_back_ios_new_rounded,
                   color: Theme.of(context).colorScheme.primary,
                 ),
                 onPressed: () {
@@ -600,7 +600,7 @@ class LayoutPage extends StatelessWidget {
         slivers: <Widget>[
           SliverAppBar.large(
             leading: IconButton(
-              icon: Icon(Icons.arrow_back,
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
                   color: Theme.of(context).colorScheme.primary),
               onPressed: () {
                 HapticFeedback.lightImpact();

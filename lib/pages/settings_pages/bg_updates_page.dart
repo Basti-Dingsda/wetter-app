@@ -137,7 +137,7 @@ class _BackgroundUpdatesPageState extends State<BackgroundUpdatesPage> {
         slivers: <Widget>[
           SliverAppBar.large(
             leading:
-            IconButton(icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary,),
+            IconButton(icon: Icon(Icons.arrow_back_ios_new_rounded, color: Theme.of(context).colorScheme.primary,),
                 onPressed: () {
                   HapticFeedback.lightImpact();
                   Navigator.pop(context);

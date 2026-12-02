@@ -71,7 +71,7 @@ class _AboutPageState extends State<AboutPage> {
         slivers: <Widget>[
           SliverAppBar.large(
             leading:
-            IconButton(icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary,),
+            IconButton(icon: Icon(Icons.arrow_back_ios_new_rounded, color: Theme.of(context).colorScheme.primary,),
                 onPressed: () {
                   goBack();
                 }),
@@ -322,7 +322,7 @@ class ServicesPage extends StatelessWidget {
         slivers: <Widget>[
           SliverAppBar.large(
             leading:
-            IconButton(icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary,),
+            IconButton(icon: Icon(Icons.arrow_back_ios_new_rounded, color: Theme.of(context).colorScheme.primary,),
                 onPressed: () {
                   HapticFeedback.lightImpact();
                   Navigator.pop(context);
