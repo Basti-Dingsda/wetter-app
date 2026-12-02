@@ -1,0 +1,57 @@
+# Prüft alle 15 Minuten die DWD-Warnungen und schickt neue als Push ans iPhone.
+name: Unwetter-Push
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unwetter-push
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+
+      - name: Bereits gemeldete Warnungen holen
+        run: |
+          mkdir -p state
+          git fetch --depth=1 origin push-state 2>/dev/null \
+            && git show origin/push-state:gesendet.json > state/gesendet.json \
+            || echo '{}' > state/gesendet.json
+          cp state/gesendet.json state/vorher.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: web-push installieren
+        run: npm install --no-save --prefix scripts web-push@3.6.7
+
+      - name: Warnungen prüfen und senden
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_CONFIG: ${{ secrets.PUSH_CONFIG }}
+          STATE_FILE: state/gesendet.json
+        run: node scripts/unwetter-push.mjs
+
+      - name: Gemeldete Warnungen merken
+        if: always()
+        run: |
+          if cmp -s state/gesendet.json state/vorher.json; then exit 0; fi
+          cd state
+          git init -q -b push-state
+          git config user.name "unwetter-push"
+          git config user.email "actions@users.noreply.github.com"
+          git add gesendet.json
+          git commit -qm "Gemeldete Warnungen"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" push-state

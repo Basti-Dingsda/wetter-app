@@ -24,6 +24,7 @@ import 'package:overmorrow/services/preferences_service.dart';
 import 'package:overmorrow/pages/settings_pages/settings_screens.dart';
 import '../../../l10n/app_localizations.dart';
 import 'about_page.dart';
+import 'push_page.dart';
 import 'bg_updates_page.dart';
 
 class MainSettingEntry extends StatelessWidget {
@@ -317,6 +318,12 @@ class NewSettings extends StatelessWidget {
               desc: AppLocalizations.of(context)!.appearanceSettingDesc,
               icon: Icons.palette_outlined,
               pushTo: const AppearancePage(),
+            ),
+            const MainSettingEntry(
+              title: 'Unwetter-Benachrichtigungen',
+              desc: 'Mitteilung bei neuen DWD-Warnungen',
+              icon: Icons.notifications_outlined,
+              pushTo: PushPage(),
             ),
             MainSettingEntry(
               title: AppLocalizations.of(context)!.general,

@@ -74,5 +74,45 @@
     };
   </script>
   <script src="flutter_bootstrap.js" async></script>
+
+  <script>
+    // Push-Benachrichtigungen für Unwetterwarnungen (DWD über GitHub Actions).
+    window.WETTER_VAPID_KEY = 'BDMun32tFWzewqrp3BEQy4Cx_7yZdR-hfDrwltL6xOrEXe-oPfQXepZ_t7duxPYIFlzt07te20Qk7e8CnLiCYKY';
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('push-sw.js').catch(function () {});
+    }
+    function wetterB64ToBytes(b64) {
+      var pad = '='.repeat((4 - b64.length % 4) % 4);
+      var raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+      var out = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+      return out;
+    }
+    // Gibt "ok:<Code>" oder "fehler:<Grund>" zurück.
+    window.wetterPushEnable = async function (place, lat, lon) {
+      try {
+        if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+          return 'fehler:unsupported';
+        }
+        var perm = await Notification.requestPermission();
+        if (perm !== 'granted') return 'fehler:denied';
+        var reg = await navigator.serviceWorker.register('push-sw.js');
+        await navigator.serviceWorker.ready;
+        var sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: wetterB64ToBytes(window.WETTER_VAPID_KEY)
+          });
+        }
+        var code = btoa(unescape(encodeURIComponent(JSON.stringify({
+          place: place, lat: lat, lon: lon, sub: sub.toJSON()
+        }))));
+        return 'ok:' + code;
+      } catch (e) {
+        return 'fehler:' + (e && e.message ? e.message : e);
+      }
+    };
+  </script>
 </body>
 </html>
