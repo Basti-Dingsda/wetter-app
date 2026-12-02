@@ -84,9 +84,7 @@ class _MySearchWidgetState extends State<MySearchWidget> {
   }
 
   List<String> getFavorites() {
-    final ifnot = [
-      "{\n        \"id\": 2651922,\n        \"name\": \"Nashville\",\n        \"region\": \"Tennessee\",\n        \"country\": \"United States of America\",\n        \"lat\": 36.17,\n        \"lon\": -86.78,\n        \"url\": \"nashville-tennessee-united-states-of-america\"\n    }"
-    ];
+    final List<String> ifnot = [];
     final used = PreferenceUtils.getStringList('favorites', ifnot);
     return used;
   }
@@ -666,8 +664,8 @@ class _HeroSearchPageState extends State<HeroSearchPage> {
                         _onSearchCleared();
                       },
                       cursorWidth: 2,
-                      decoration: const InputDecoration(
-                        hintText: 'search...',
+                      decoration: InputDecoration(
+                        hintText: AppLocalizations.of(context)!.search,
                         border: InputBorder.none,
                       ),
                       style: const TextStyle(fontSize: 19.5),
