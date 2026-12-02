@@ -19,6 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:dynamic_system_colors/dynamic_system_colors.dart';
 import 'package:flutter/foundation.dart';
@@ -38,6 +39,7 @@ import 'decoders/weather_data.dart';
 import 'package:flutter/services.dart';
 import '../l10n/app_localizations.dart';
 import 'main_ui.dart';
+import 'services/safe_area/web_safe_area.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -137,9 +139,20 @@ class BuildMaterialApp extends StatelessWidget {
         themeMode: themeMode,
 
         builder: (context, child) {
+          final mq = MediaQuery.of(context);
+          EdgeInsets padding = mq.padding;
+          if (kIsWeb) {
+            // Flutter Web meldet die Statusleiste auf dem iPhone nicht immer
+            padding = padding.copyWith(
+              top: max(padding.top, webSafeAreaTop()),
+              bottom: max(padding.bottom, webSafeAreaBottom()),
+            );
+          }
           return MediaQuery(
-            data: MediaQuery.of(context).copyWith(
+            data: mq.copyWith(
               textScaler: TextScaler.linear(textScaleFactor),
+              padding: padding,
+              viewPadding: padding,
             ),
             child: child!,
           );
