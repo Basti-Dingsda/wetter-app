@@ -16,8 +16,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
 
-import 'package:expressive_loading_indicator/expressive_loading_indicator.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -70,16 +70,9 @@ class _PrecipitationPageState extends State<PrecipitationPage> {
                 if (snapshot.connectionState != ConnectionState.done) {
                   return Align(
                     alignment: Alignment.topCenter,
-                    child: Container(
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(100),
-                          color: Theme.of(context).colorScheme.primaryContainer
-                      ),
-                      margin: const EdgeInsets.only(top: 130),
-                      padding: const EdgeInsets.all(3),
-                      width: 64,
-                      height: 64,
-                      child: const ExpressiveLoadingIndicator(),
+                    child: const Padding(
+                      padding: EdgeInsets.only(top: 130),
+                      child: CupertinoActivityIndicator(radius: 14),
                     ),
                   );
                 } else if (snapshot.hasError) {
