@@ -1,6 +1,7 @@
 
 /*
 import 'dart:convert';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:maplibre_gl/maplibre_gl.dart';
@@ -73,7 +74,7 @@ class _ThemedMapLibreMapState extends State<ThemedMapLibreMap> {
   Widget build(BuildContext context) {
     // Show a loading indicator until the JSON is parsed and modified
     if (_dynamicStyleString == null) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: CupertinoActivityIndicator(radius: 14));
     }
 
     return MapLibreMap(

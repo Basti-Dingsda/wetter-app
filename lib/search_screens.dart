@@ -21,6 +21,7 @@ import 'dart:ui' show ImageFilter;
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geocoding/geocoding.dart';
@@ -1090,15 +1091,10 @@ Widget currentLocationWidget(
                     Icons.keyboard_arrow_right_rounded,
                     color: Theme.of(context).colorScheme.onPrimaryFixed,
                   )
-                : CircularProgressIndicator(
-                    year2023: false,
-                    strokeWidth: 2.7,
+                : CupertinoActivityIndicator(
+                    radius: 9,
                     color: Theme.of(context).colorScheme.onPrimaryFixed,
-                    constraints: const BoxConstraints(
-                        maxWidth: 18,
-                        maxHeight: 18,
-                        minWidth: 18,
-                        minHeight: 18))
+                  )
           ],
         ),
       ),

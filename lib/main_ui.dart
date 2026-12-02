@@ -19,7 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 import 'dart:async';
 import 'dart:ui';
 
-import 'package:expressive_loading_indicator/expressive_loading_indicator.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -69,16 +69,20 @@ class LoadingIndicator extends StatelessWidget {
         curve: Curves.easeInOut,
         child: Align(
           alignment: Alignment.topCenter,
-          child: Container(
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(100),
-                color: Theme.of(context).colorScheme.primaryContainer
+          child: Padding(
+            padding: const EdgeInsets.only(top: 210),
+            child: ClipOval(
+              // iOS-Stil: Speichen-Spinner auf Glas
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+                child: Container(
+                  width: 52,
+                  height: 52,
+                  color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.6),
+                  child: const CupertinoActivityIndicator(radius: 12),
+                ),
+              ),
             ),
-            margin: const EdgeInsets.only(top: 210),
-            padding: const EdgeInsets.all(3),
-            width: 62,
-            height: 62,
-            child: const ExpressiveLoadingIndicator(),
           ),
         ),
       ),
