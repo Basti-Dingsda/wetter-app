@@ -18,6 +18,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 import 'dart:math';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
@@ -65,34 +66,43 @@ class _NewHourlyState extends State<NewHourly> with AutomaticKeepAliveClientMixi
             child: hourBoxes(widget.hours, _value, widget.elevated, context, dateFormat),
           ),
           Padding(
-            padding: const EdgeInsets.only(top: 20, bottom: 0, left: 5),
-            child: Wrap(
-              spacing: 5.0,
-              children: List.generate(4, (int index) {
-                  return ChoiceChip(
-                    elevation: 0.0,
-                    side: BorderSide(
-                        color: index == _value ? Theme.of(context).colorScheme.secondaryContainer
-                            : Theme.of(context).colorScheme.outlineVariant,
-                        width: 1.6),
-                    backgroundColor: widget.elevated ? Theme.of(context).colorScheme.surfaceContainer
-                      : Theme.of(context).colorScheme.surface,
-                    label: Text(
-                      [
-                      AppLocalizations.of(context)!.sumLowercase,
-                      AppLocalizations.of(context)!.precipLowercase,
-                      AppLocalizations.of(context)!.windLowercase,
-                      AppLocalizations.of(context)!.uvLowercase,
-                      ][index],
+            padding: const EdgeInsets.only(top: 20, bottom: 0),
+            // iPhone-Segmentleiste statt Android-Chips
+            child: SizedBox(
+              width: double.infinity,
+              child: CupertinoSlidingSegmentedControl<int>(
+                groupValue: _value,
+                thumbColor: Theme.of(context).colorScheme.surface,
+                backgroundColor: widget.elevated
+                    ? Theme.of(context).colorScheme.surfaceContainerHighest
+                    : Theme.of(context).colorScheme.surfaceContainer,
+                children: {
+                  for (int index = 0; index < 4; index++)
+                    index: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                        [
+                          AppLocalizations.of(context)!.sumLowercase,
+                          AppLocalizations.of(context)!.precipLowercase,
+                          AppLocalizations.of(context)!.windLowercase,
+                          AppLocalizations.of(context)!.uvLowercase,
+                        ][index],
+                        style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: _value == index ? FontWeight.w600 : FontWeight.w500,
+                            color: Theme.of(context).colorScheme.onSurface),
+                      ),
+                      ),
                     ),
-                    selected: _value == index,
-                    onSelected: (bool selected) {
-                      setState(() {
-                        _value = index;
-                        HapticFeedback.selectionClick();
-                      });
-                    },
-                  );
+                },
+                onValueChanged: (int? v) {
+                  if (v == null) return;
+                  setState(() {
+                    _value = v;
+                    HapticFeedback.selectionClick();
+                  });
                 },
               ),
             ),

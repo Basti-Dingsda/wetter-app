@@ -9,7 +9,7 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get feelsLike => 'Fühlt sich an wie:';
+  String get feelsLike => 'Gefühlt';
 
   @override
   String get precipCapital => 'Niederschlag';
@@ -212,7 +212,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get windLowercase => 'Wind';
 
   @override
-  String get uvLowercase => 'uv';
+  String get uvLowercase => 'UV';
 
   @override
   String get tempLowercase => 'Tempo.';

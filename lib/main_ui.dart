@@ -322,7 +322,12 @@ class DescriptionCircle extends StatelessWidget {
               Center(
                 child: Padding(
                   padding: const EdgeInsets.only(top:6),
-                  child: Text(undercaption, style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 14),)
+                  // Eine Zeile, notfalls etwas kleiner, nie mitten im Wort umbrechen
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(undercaption, maxLines: 1,
+                        style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13, fontWeight: FontWeight.w500),),
+                  ),
                 )
               )
             ]

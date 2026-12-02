@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "feelsLike": "Fühlt sich an wie:",
+    "feelsLike": "Gefühlt",
     "precipCapital": "Niederschlag",
     "humidity": "Luftfeuchtigkeit",
     "windCapital": "Wind",
@@ -66,7 +66,7 @@
     "temp": "Temp",
     "precipLowercase": "Niederschlag",
     "windLowercase": "Wind",
-    "uvLowercase": "uv",
+    "uvLowercase": "UV",
     "goodAqiDesc": "Die Luftqualität ist ausgezeichnet; kein Gesundheitsrisiko.",
     "fairAqiDesc": "Akzeptable Luftqualität; geringes Risiko für empfindliche Personen.",
     "moderateAqiDesc": "Bei Empfindliche Personen können leichte Effekte auftreten.",
