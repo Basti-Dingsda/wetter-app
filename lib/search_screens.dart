@@ -687,6 +687,10 @@ class _HeroSearchPageState extends State<HeroSearchPage> {
                         : Theme.of(context).colorScheme.surfaceContainer,
                     child: TextField(
                       autofocus: false,
+                      // Ohne Autokorrektur/Vorschläge zeichnet iOS keine graue
+                      // (abgeschnittene) Markierung hinter dem getippten Wort.
+                      autocorrect: false,
+                      enableSuggestions: false,
                       controller: _controller,
                       onChanged: (String to) async {
                         setState(() {
