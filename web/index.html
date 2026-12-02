@@ -35,6 +35,36 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #111318; }
+    @media (prefers-color-scheme: light) { html, body { background: #f9f9ff; } }
+    /* Volle Bildschirmhöhe, auch unter Statusleiste und Home-Balken */
+    #flutter-host { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100lvh; }
+  </style>
+  <div id="flutter-host"></div>
+  <script>
+    // Als Home-Bildschirm-App mit durchsichtiger Statusleiste meldet iOS eine zu
+    // kleine Fensterhöhe (es fehlt genau die Statusleiste). Dann die echte
+    // Bildschirmhöhe nehmen.
+    (function () {
+      function fitHost() {
+        var host = document.getElementById('flutter-host');
+        if (!host) return;
+        var standalone = window.navigator.standalone === true ||
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+        if (standalone) {
+          var portrait = window.innerHeight >= window.innerWidth;
+          var full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+          host.style.height = Math.max(full, window.innerHeight) + 'px';
+        } else {
+          host.style.height = '';
+        }
+      }
+      fitHost();
+      window.addEventListener('resize', fitHost);
+      window.addEventListener('orientationchange', function () { setTimeout(fitHost, 300); });
+    })();
+  </script>
   <!-- Misst die sicheren Ränder (Notch/Dynamic Island, Home-Balken) für die Flutter-App -->
   <div id="safe-area-probe" style="position:fixed;visibility:hidden;pointer-events:none;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)"></div>
   <script>
