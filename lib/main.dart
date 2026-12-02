@@ -148,8 +148,9 @@ class BuildMaterialApp extends StatelessWidget {
               top: max(padding.top, webSafeAreaTop()),
               bottom: max(padding.bottom, webSafeAreaBottom()),
             );
-            // Seitenhintergrund bleibt dunkel (index.html): iOS färbt danach den
-            // Schleier hinter der Uhr, und oben ist immer das dunkle Foto.
+            // iOS färbt den Schleier hinter der Uhr in der Seitenfarbe:
+            // im hellen Modus hell, im dunklen Modus dunkel.
+            setWebBackground(Theme.of(context).colorScheme.surface);
           }
           return MediaQuery(
             data: mq.copyWith(
