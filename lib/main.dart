@@ -136,6 +136,7 @@ class BuildMaterialApp extends StatelessWidget {
 
     return MaterialApp(
         debugShowCheckedModeBanner: false,
+        scrollBehavior: const AppleScrollBehavior(),
         themeMode: themeMode,
 
         builder: (context, child) {
@@ -169,22 +170,26 @@ class BuildMaterialApp extends StatelessWidget {
         theme: ThemeData(
             colorScheme: lightColorScheme ?? dynamicLightColorScheme,
             useMaterial3: true,
-            fontFamily: GoogleFonts.outfit().fontFamily,
+            fontFamily: GoogleFonts.inter().fontFamily,
             fontFamilyFallback: const ['NotoSans',],
             pageTransitionsTheme: const PageTransitionsTheme(
                 builders: {
-                  TargetPlatform.android: FadeForwardsPageTransitionsBuilder()
+                  TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+                  TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+                  TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
                 }
             )
         ),
         darkTheme: ThemeData(
             colorScheme: darkColorScheme ?? dynamicDarkColorScheme,
             useMaterial3: true,
-            fontFamily: GoogleFonts.outfit().fontFamily,
+            fontFamily: GoogleFonts.inter().fontFamily,
             fontFamilyFallback: const ['NotoSans',],
             pageTransitionsTheme: const PageTransitionsTheme(
                 builders: {
-                  TargetPlatform.android: FadeForwardsPageTransitionsBuilder()
+                  TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+                  TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+                  TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
                 }
             )
         ),
@@ -458,4 +463,17 @@ class MyHomePageState extends State<MyHomePage> {
     );
 
   }
+}
+
+/// Apple-Gefühl: weiches Gummiband-Scrollen am Rand statt hartem Stopp,
+/// und auch mit Maus/Trackpad ziehbar.
+class AppleScrollBehavior extends MaterialScrollBehavior {
+  const AppleScrollBehavior();
+
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) =>
+      const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics());
+
+  @override
+  Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) => child;
 }

@@ -143,11 +143,12 @@ class _TempAndConditionTextState extends State<TempAndConditionText> {
         Text(
           translateCondition(widget.data.current.condition,
               AppLocalizations.of(context)!),
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.inter(
             color: colorsOnImage?.descColor ?? Theme.of(context).colorScheme.surface,
-            fontSize: 32,
-            height: 1.05,
-            fontWeight: FontWeight.w500,
+            fontSize: 30,
+            height: 1.1,
+            letterSpacing: -0.6,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ],
@@ -183,16 +184,20 @@ class _SmoothTempTransitionState extends State<SmoothTempTransition> with Automa
 
       curve: Curves.easeOut,
 
-      duration: const Duration(milliseconds: 1000),
+      // Bei „Bewegung reduzieren“ sofort den Endwert zeigen
+      duration: MediaQuery.of(context).disableAnimations
+          ? Duration.zero
+          : const Duration(milliseconds: 1000),
 
       builder: (context, current, child) {
         return Text(
           "${current.round()}°",
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.inter(
             color: widget.color,
             fontSize: widget.fontSize,
-            height: 1.05,
-            fontWeight: FontWeight.w300,
+            height: 1.0,
+            letterSpacing: -widget.fontSize * 0.04,
+            fontWeight: FontWeight.w200,
           ),);
       },
     );

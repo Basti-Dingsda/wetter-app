@@ -88,7 +88,7 @@ Widget dropdown(Color bgcolor, String name, Function updatePage, String unit, se
       padding: const EdgeInsets.only(left:10),
       child: Icon(Icons.arrow_drop_down_circle_rounded, color: primary,),
     ),
-    style: GoogleFonts.comfortaa(
+    style: GoogleFonts.inter(
       color: textcolor,
       fontSize: 19,
       fontWeight: FontWeight.w300,

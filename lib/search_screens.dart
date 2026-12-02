@@ -17,6 +17,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 import 'dart:async';
+import 'dart:ui' show ImageFilter;
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -154,18 +155,28 @@ class SearchBar extends StatelessWidget {
       child: GestureDetector(
         child: Hero(
           tag: 'searchBarHero',
-          child: Container(
-            height: 67,
-            margin: EdgeInsets.only(
+          child: Padding(
+            padding: EdgeInsets.only(
                 top: MediaQuery.of(context).padding.top + 15,
                 left: 28,
                 right: 28),
+            child: ClipRRect(
+            borderRadius: BorderRadius.circular(33),
+            // Glas-Material: Bild scheint durch, Text bleibt lesbar
+            child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+            child: Container(
+            height: 67,
             decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surface,
+                color: Theme.of(context).colorScheme.surface.withValues(
+                    alpha: MediaQuery.of(context).highContrast ? 0.95 : 0.62),
+                border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.25), width: 1),
                 borderRadius: BorderRadius.circular(33)),
             padding:
                 const EdgeInsets.only(left: 10, right: 10, top: 5, bottom: 5),
             child: Material(
+              type: MaterialType.transparency,
               borderRadius: BorderRadius.circular(30),
               child: Row(
                 children: [
@@ -180,8 +191,10 @@ class SearchBar extends StatelessWidget {
                   Expanded(
                       child: Text(
                     place,
-                    style: const TextStyle(fontSize: 23),
+                    style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w600, letterSpacing: -0.3),
                     maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
                   )),
                   IconButton(
                     icon: Icon(
@@ -203,6 +216,9 @@ class SearchBar extends StatelessWidget {
                 ],
               ),
             ),
+          ),
+          ),
+          ),
           ),
         ),
         onTap: () {
