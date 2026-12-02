@@ -16,6 +16,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
 
+import 'package:overmorrow/pages/settings_pages/settings_page.dart';
 import 'dart:math';
 import 'dart:ui';
 
@@ -161,6 +162,8 @@ class PhoneLayout extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
+      extendBody: true,
+      bottomNavigationBar: BottomMenuBar(data: data),
       body: StretchyHeader.listView(
         displacement: 130,
         onRefresh: () async {
@@ -208,6 +211,9 @@ class PhoneLayout extends StatelessWidget {
           ),
 
           ProviderSelector(updateLocation: updateLocation, loc: data.place, latLon: "${data.lat}, ${data.lng}",),
+
+          // Platz, damit die Menüleiste unten nichts verdeckt
+          SizedBox(height: 90 + MediaQuery.of(context).padding.bottom),
         ],
       ),
     );
@@ -359,6 +365,113 @@ class TabletLayout extends StatelessWidget {
             ),
           ],
         )
+    );
+  }
+}
+
+
+/// Menüleiste unten im Glas-Look: schwebt über dem Inhalt, der darunter
+/// durchscheint. Wetter, Radar, Orte, Einstellungen.
+class BottomMenuBar extends StatelessWidget {
+  final WeatherData data;
+
+  const BottomMenuBar({super.key, required this.data});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final double safeBottom = MediaQuery.of(context).padding.bottom;
+    final double gap = safeBottom > 12 ? safeBottom - 8 : 12;
+    final Color active = scheme.primary;
+    final Color inactive = scheme.onSurfaceVariant;
+
+    Widget item(IconData icon, String label, bool selected, VoidCallback onTap) {
+      return Expanded(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            HapticFeedback.selectionClick();
+            onTap();
+          },
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            margin: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: selected ? scheme.primary.withValues(alpha: 0.12) : Colors.transparent,
+              borderRadius: BorderRadius.circular(26),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, size: 24, color: selected ? active : inactive),
+                const SizedBox(height: 2),
+                Text(label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: selected ? active : inactive)),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(14, 0, 14, gap),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(32),
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black.withValues(alpha: 0.18),
+                blurRadius: 24,
+                offset: const Offset(0, 8)),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(32),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+            child: Container(
+              height: 64,
+              decoration: BoxDecoration(
+                color: scheme.surface.withValues(alpha: 0.72),
+                borderRadius: BorderRadius.circular(32),
+                border: Border.all(
+                    color: scheme.onSurface.withValues(alpha: 0.08), width: 0.5),
+              ),
+              child: Row(
+                children: [
+                  item(Icons.wb_cloudy_outlined, "Wetter", true, () {}),
+                  item(Icons.radar_outlined, "Radar", false, () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => RadarBig(
+                              data: data,
+                              radarHapticsOn:
+                                  context.read<SettingsProvider>().getRadarHapticsOn)),
+                    );
+                  }),
+                  item(Icons.place_outlined, "Orte", false, () {
+                    openSearchRequest.value++;
+                  }),
+                  item(Icons.settings_outlined, "Einstellungen", false, () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const SettingsPage()),
+                    );
+                  }),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
