@@ -72,6 +72,7 @@ class _NewHourlyState extends State<NewHourly> with AutomaticKeepAliveClientMixi
               width: double.infinity,
               child: CupertinoSlidingSegmentedControl<int>(
                 groupValue: _value,
+                proportionalWidth: true,
                 thumbColor: Theme.of(context).colorScheme.surface,
                 backgroundColor: widget.elevated
                     ? Theme.of(context).colorScheme.surfaceContainerHighest
@@ -79,7 +80,7 @@ class _NewHourlyState extends State<NewHourly> with AutomaticKeepAliveClientMixi
                 children: {
                   for (int index = 0; index < 4; index++)
                     index: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
