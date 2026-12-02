@@ -231,23 +231,8 @@ class SearchBar extends StatelessWidget {
                     softWrap: false,
                     overflow: TextOverflow.ellipsis,
                   )),
-                  IconButton(
-                    icon: Icon(
-                      Icons.settings_outlined,
-                      color: Theme.of(context).colorScheme.primary,
-                      size: 25,
-                    ),
-                    onPressed: () {
-                      HapticFeedback.mediumImpact();
-
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const SettingsPage(),
-                        ),
-                      );
-                    },
-                  ),
+                  // Einstellungen sind jetzt in der Menüleiste unten
+                  const SizedBox(width: 14),
                 ],
               ),
             ),
