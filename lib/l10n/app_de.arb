@@ -120,7 +120,7 @@
     "@rainInHalfHour": {
         "description": "rain in the next half an hour"
     },
-    "rainInMinutes": "Regen in den nächsten {minutes, plural, =1 {minute} other {{minutes} minutes}}",
+    "rainInMinutes": "Regen in {minutes, plural, =1 {der nächsten Minute} other {den nächsten {minutes} Minuten}}",
     "@rainInMinutes": {
         "description": "rain in the next X minutes",
         "placeholders": {
@@ -133,7 +133,7 @@
     "@rainInOneHour": {
         "description": "rain in the next hour"
     },
-    "rainInHours": "Regen in den nächsten {hours, plural, =1 {hour} other {{hours} hours}}",
+    "rainInHours": "Regen in {hours, plural, =1 {der nächsten Stunde} other {den nächsten {hours} Stunden}}",
     "@rainInHours": {
         "description": "rain in the next X hours",
         "placeholders": {
@@ -142,7 +142,7 @@
             }
         }
     },
-    "rainExpectedInMinutes": "Regen erwartet in {minutes, plural, =1 {minute} other {{minutes} minutes}}",
+    "rainExpectedInMinutes": "Regen erwartet in {minutes, plural, =1 {1 Minute} other {{minutes} Minuten}}",
     "@rainExpectedInMinutes": {
         "description": "rain expected in the next X minutes",
         "placeholders": {
@@ -155,7 +155,7 @@
     "@rainExpectedInOneHour": {
         "description": "rain expected in the next hour"
     },
-    "rainExpectedInHours": "Regen erwartet in {hours, plural, =1 {hour} other {{hours} hours}}",
+    "rainExpectedInHours": "Regen erwartet in {hours, plural, =1 {1 Stunde} other {{hours} Stunden}}",
     "@rainExpectedInHours": {
         "description": "rain expected in the next X hours",
         "placeholders": {
@@ -164,7 +164,7 @@
             }
         }
     },
-    "updatedXHoursAgo": "Aktualisiert vor {hours, plural, =1 {1 hour} other {{hours} hours}} Stunden",
+    "updatedXHoursAgo": "Aktualisiert vor {hours, plural, =1 {1 Stunde} other {{hours} Stunden}}",
     "@updatedXHoursAgo": {
         "description": "updated x hours ago",
         "placeholders": {
@@ -173,7 +173,7 @@
             }
         }
     },
-    "updatedXDaysAgo": "Aktualisiert vor {days, plural, =1 {1 day} other {{days} days}} Tagen",
+    "updatedXDaysAgo": "Aktualisiert vor {days, plural, =1 {1 Tag} other {{days} Tagen}}",
     "@updatedXDaysAgo": {
         "description": "updated x days ago",
         "placeholders": {

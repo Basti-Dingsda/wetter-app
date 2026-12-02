@@ -157,7 +157,7 @@ class SearchBar extends StatelessWidget {
           tag: 'searchBarHero',
           child: Padding(
             padding: EdgeInsets.only(
-                top: MediaQuery.of(context).padding.top + 15,
+                top: MediaQuery.of(context).padding.top + 26,
                 left: 28,
                 right: 28),
             child: ClipRRect(

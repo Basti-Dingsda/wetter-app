@@ -158,7 +158,7 @@ class LocationService {
     var params = {
       'name': query,
       'count': '10',
-      'language': 'en',
+      'language': 'de',
     };
 
     var url = Uri.https('geocoding-api.open-meteo.com', 'v1/search', params);

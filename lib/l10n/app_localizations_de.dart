@@ -9,7 +9,7 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get feelsLike => 'Gefühlt wie';
+  String get feelsLike => 'Fühlt sich an wie:';
 
   @override
   String get precipCapital => 'Niederschlag';
@@ -90,7 +90,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get weakOrNoWifiConnection => 'Schwache oder keine WLAN-Verbindung';
 
   @override
-  String get notConnectedToTheInternet => 'Nicht mit dem Internet verbunden';
+  String get notConnectedToTheInternet => 'Keine Internetverbindung';
 
   @override
   String get placeNotFound => 'Ort nicht gefunden';
@@ -403,10 +403,10 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: '$minutes minutes',
-      one: 'minute',
+      other: 'den nächsten $minutes Minuten',
+      one: 'der nächsten Minute',
     );
-    return 'Regen in den nächsten $_temp0';
+    return 'Regen in $_temp0';
   }
 
   @override
@@ -417,10 +417,10 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: '$hours hours',
-      one: 'hour',
+      other: 'den nächsten $hours Stunden',
+      one: 'der nächsten Stunde',
     );
-    return 'Regen in den nächsten $_temp0';
+    return 'Regen in $_temp0';
   }
 
   @override
@@ -428,8 +428,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: '$minutes minutes',
-      one: 'minute',
+      other: '$minutes Minuten',
+      one: '1 Minute',
     );
     return 'Regen erwartet in $_temp0';
   }
@@ -442,8 +442,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: '$hours hours',
-      one: 'hour',
+      other: '$hours Stunden',
+      one: '1 Stunde',
     );
     return 'Regen erwartet in $_temp0';
   }
@@ -458,10 +458,10 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: '$hours hours',
-      one: '1 hour',
+      other: '$hours Stunden',
+      one: '1 Stunde',
     );
-    return 'Aktualisiert vor $_temp0 Stunden';
+    return 'Aktualisiert vor $_temp0';
   }
 
   @override
@@ -469,10 +469,10 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: '$days days',
-      one: '1 day',
+      other: '$days Tagen',
+      one: '1 Tag',
     );
-    return 'Aktualisiert vor $_temp0 Tagen';
+    return 'Aktualisiert vor $_temp0';
   }
 
   @override
