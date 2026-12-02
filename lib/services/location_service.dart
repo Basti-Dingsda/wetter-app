@@ -35,7 +35,25 @@ class LocationService {
       _getProviderRecommendations(() => _getMfRecommendation(query)),
     ]);
 
-    return _deduplicateRecommendations(results.expand((items) => items));
+    final found = _deduplicateRecommendations(results.expand((items) => items));
+    if (found.isNotEmpty || !query.contains(' ')) {
+      return found;
+    }
+
+    // Halbe Eingaben wie "Buchholz in" findet die Ortssuche nicht.
+    // Dann mit dem ersten Wort suchen und passende Namen nach vorne holen.
+    final firstWord = query.split(' ').first;
+    if (firstWord.length < 2) return found;
+    final broader = await getRecommendation(firstWord);
+    final lower = query.toLowerCase();
+    final matching = broader.where((r) {
+      try {
+        return (jsonDecode(r)["name"] ?? "").toString().toLowerCase().startsWith(lower);
+      } catch (e) {
+        return false;
+      }
+    }).toList();
+    return matching.isNotEmpty ? matching : broader;
   }
 
   static Future<List<String>> _getProviderRecommendations(
