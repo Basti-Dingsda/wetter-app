@@ -22,6 +22,7 @@
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-title" content="Wetter">
@@ -37,6 +38,23 @@
   <!-- Misst die sicheren Ränder (Notch/Dynamic Island, Home-Balken) für die Flutter-App -->
   <div id="safe-area-probe" style="position:fixed;visibility:hidden;pointer-events:none;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)"></div>
   <script>
+    // Flutter ersetzt beim Start das viewport-Meta-Tag und wirft dabei
+    // viewport-fit=cover raus. Ohne das bleibt oben auf dem iPhone ein Balken.
+    // Darum hängen wir es nach jeder Änderung wieder an.
+    (function () {
+      function fixViewport() {
+        document.querySelectorAll('meta[name="viewport"]').forEach(function (m) {
+          var c = m.getAttribute('content') || '';
+          if (c.indexOf('viewport-fit=cover') === -1) {
+            m.setAttribute('content', c + (c ? ', ' : '') + 'viewport-fit=cover');
+          }
+        });
+      }
+      fixViewport();
+      new MutationObserver(fixViewport).observe(document.head, {
+        childList: true, subtree: true, attributes: true, attributeFilter: ['content']
+      });
+    })();
     window.wetterSafeArea = function (side) {
       var el = document.getElementById('safe-area-probe');
       if (!el) return 0;
