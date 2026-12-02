@@ -38,54 +38,31 @@
   <style>
     html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; }
     /* Volle Bildschirmhöhe, auch unter Statusleiste und Home-Balken */
-    #flutter-host { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100lvh; }
+    #flutter-host { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
   </style>
   <div id="flutter-host"></div>
   <script>
-    // Als Home-Bildschirm-App mit durchsichtiger Statusleiste meldet iOS eine zu
-    // kleine Fensterhöhe (es fehlt genau die Statusleiste). Dann die echte
-    // Bildschirmhöhe nehmen.
+    // iOS-Fehler: Als Home-Bildschirm-App mit durchsichtiger Statusleiste ist das
+    // Fenster genau um die Statusleiste zu kurz (z. B. 812 statt 874). Fixierte
+    // Elemente werden dort abgeschnitten. Darum machen wir Seite und Container
+    // so hoch wie den ganzen Bildschirm (outerHeight) und positionieren normal.
     (function () {
       function fitHost() {
         var host = document.getElementById('flutter-host');
         if (!host) return;
-        var standalone = window.navigator.standalone === true ||
-          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-        if (standalone) {
-          var portrait = window.innerHeight >= window.innerWidth;
-          var full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
-          host.style.height = Math.max(full, window.innerHeight) + 'px';
-        } else {
-          host.style.height = '';
-        }
-      }
-      // Vorübergehende Messanzeige (nur als Home-Bildschirm-App), um den
-      // weißen Balken unten auf echten iPhones zu verstehen.
-      function showDebug() {
         var standalone = window.navigator.standalone === true;
-        if (!standalone) return;
-        var d = document.getElementById('wetter-debug');
-        if (!d) {
-          d = document.createElement('div');
-          d.id = 'wetter-debug';
-          d.style.cssText = 'position:fixed;left:8px;right:8px;top:50%;z-index:99999;font:13px/1.4 -apple-system,sans-serif;color:#fff;background:rgba(200,0,80,.85);padding:8px 10px;border-radius:10px;pointer-events:none;white-space:pre-wrap';
-          document.body.appendChild(d);
+        var gap = window.outerHeight - window.innerHeight;
+        var h = '';
+        // Nur den Statusleisten-Fehler ausgleichen, nicht z. B. die Tastatur
+        if (standalone && gap > 0 && gap < 120 && !(window.visualViewport && window.visualViewport.height < window.innerHeight - 1)) {
+          h = window.outerHeight + 'px';
         }
-        var host = document.getElementById('flutter-host');
-        var probe = document.getElementById('safe-area-probe');
-        var cs = probe ? getComputedStyle(probe) : null;
-        d.textContent = 'MESSUNG (bitte Screenshot)\n' +
-          'innerHeight ' + window.innerHeight + ' / outer ' + window.outerHeight + '\n' +
-          'screen ' + screen.width + 'x' + screen.height + '\n' +
-          'visualViewport ' + (window.visualViewport ? Math.round(visualViewport.height) : '-') + '\n' +
-          'docEl ' + document.documentElement.clientHeight + ' body ' + document.body.clientHeight + '\n' +
-          'host style ' + (host ? host.style.height : '-') + ' / real ' + (host ? Math.round(host.getBoundingClientRect().height) : '-') + '\n' +
-          'canvas ' + (function(){var c=document.querySelector('flutter-view, flt-glass-pane, canvas');return c?Math.round(c.getBoundingClientRect().height):'-';})() + '\n' +
-          'safe top ' + (cs ? cs.paddingTop : '-') + ' bottom ' + (cs ? cs.paddingBottom : '-');
+        document.documentElement.style.height = h;
+        document.body.style.height = h;
+        host.style.height = h;
       }
       fitHost();
       window.addEventListener('resize', fitHost);
-      setInterval(showDebug, 1000);
       window.addEventListener('orientationchange', function () { setTimeout(fitHost, 300); });
     })();
   </script>
